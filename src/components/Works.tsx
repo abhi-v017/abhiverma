@@ -8,115 +8,76 @@ import { ArrowUpRight } from "lucide-react";
 const PROJECTS: ProjectData[] = [
   {
     id: 1,
-    icon: "💬",
-    title: "howudoin",
-    tagline: "Full-Stack Anonymous 1:1 Real-Time Chat Engine",
-    desc: "A secure messaging platform where users discover and connect via random 6-character UIDs with zero public directories.",
-    longDesc: "howudoin is a production-grade real-time messaging platform solving the hard problem of anonymous user discovery. Instead of exposed user directories, users share unguessable 6-character UIDs (Discord/Signal pattern). Built with an authenticated Express & Socket.io gateway, Firebase Realtime Database locked behind server-side Admin SDK rules, Cloudinary media CDN for face-cropped avatars & media, and 6 custom theme presets.",
-    tech: "React 18, Node.js, Express, Socket.io, Firebase, Cloudinary",
-    tags: ["Real-Time", "WebSockets", "JWT Auth", "Cloudinary CDN"],
+    icon: "🔍",
+    title: "RepoLenz",
+    tagline: "Interactive Codebase Architecture & Visual Dependency Graph Explorer",
+    desc: "A developer tool & VS Code extension mapping source code dependencies into interactive visual graphs with blast-radius impact analysis and cycle detection.",
+    longDesc: "RepoLenz eliminates architectural blindspots in modern codebases. Published on the VS Code Marketplace, it parses workspaces into Abstract Syntax Trees (AST) and renders interactive visual dependency DAGs directly inside an in-editor Webview powered by React Flow. Developers can simulate refactor blast radius to detect downstream regressions before pushing code, discover circular import chains, jump directly to symbols, and analyze module weight—100% privately and offline with zero telemetry.",
+    tech: "TypeScript, VS Code API, React Flow, AST Parser, Node.js",
+    tags: ["VS Code Extension", "React Flow", "AST Parser", "Codebase Intelligence", "DAG Graph"],
     features: [
-      "Anonymous discovery via collision-checked 6-character alphanumeric UIDs",
-      "Instant message delivery via Socket.io authenticated with stateless JWTs",
-      "Multi-device & multi-tab synchronization via personal Socket rooms",
-      "Server-side Admin SDK isolation: Firebase rules locked (read/write: false to public)",
-      "In-chat media & photo sharing with Cloudinary transformations (25MB limit)",
-      "6 instant switchable color themes with zero flash persisted to localStorage"
+      "Interactive Visual Architecture: Dynamically maps workspace folders and import chains into draggable React Flow DAGs",
+      "Blast-Radius Impact Analysis: Visually traces which downstream files and modules break before refactoring",
+      "Circular Dependency Detection: Pinpoints import cycles with instant red-flag diagnostics and path tracing",
+      "Zero-Telemetry & 100% Offline: Local in-editor parsing guarantees proprietary workspace code never leaves the machine",
+      "Deep Symbol Jump: Double-click nodes or symbol pills to jump directly to exact file lines inside VS Code",
+      "Live File Watcher: Synchronizes in-memory graph instantaneously as files are created, renamed, or modified"
     ],
-    architecture: `[Browser Client (React 18 + Tailwind)]
-        │  ▲
-        │  │ (Duplex WebSocket via Socket.io with JWT)
-        ▼  │
-[Node.js + Express API Gateway]
-        │
-        ├─► [Firebase Realtime DB (Server-Side Admin SDK only)]
-        │    (Rules: .read/.write: false everywhere)
-        │
-        └─► [Cloudinary CDN (Face-Crop Avatars, Chat Photos & Videos)]`,
-    link: "https://github.com/abhi-v017/howudoin",
+    architecture: `[VS Code Workspace Files] ──► [AST Parser & Import Extractor]
+                                       │
+                                       ▼
+                         [In-Memory Dependency Graph (DAG)]
+                                       │
+           ┌───────────────────────────┴───────────────────────────┐
+           ▼                                                       ▼
+[Cycle & Blast-Radius Engine]                            [VS Code Webview Panel]
+           │                                                       │
+           ▼                                                       ▼
+ [Diagnostics & Alerts]                                  [Interactive React Flow UI]`,
+    link: "https://github.com/abhi-v017/repolenz",
+    liveUrl: "https://marketplace.visualstudio.com/items?itemName=abekdev.repolenz",
     tape: "tape-blue",
-    inProgress: false,
-    screenshots: [
-      {
-        url: "https://raw.githubusercontent.com/abhi-v017/howudoin/main/docs/dark-chat-screen.png",
-        label: "Dark Chat UI"
-      },
-      {
-        url: "https://raw.githubusercontent.com/abhi-v017/howudoin/main/docs/search-user-UID.png",
-        label: "UID Discovery"
-      },
-      {
-        url: "https://raw.githubusercontent.com/abhi-v017/howudoin/main/docs/login.png",
-        label: "Auth Screen"
-      },
-      {
-        url: "https://raw.githubusercontent.com/abhi-v017/howudoin/main/docs/profile.png",
-        label: "Profile & Media"
-      },
-      {
-        url: "https://raw.githubusercontent.com/abhi-v017/howudoin/main/docs/mobile-view.png",
-        label: "Mobile View"
-      }
-    ]
+    inProgress: false
   },
   {
     id: 2,
-    icon: "⚡",
-    title: "Aesthetix",
-    tagline: "AI-Forged Fitness & Nutrition Protocol with Local ML",
-    desc: "A brutalist, dark-mode fitness app combining local on-device ML Vision with Gemini AI for RAG-grounded coaching.",
-    longDesc: "Aesthetix combines on-device machine learning with Google Gemini 1.5 Flash to eliminate generic fitness advice. Features a local Vision Transformer (@xenova/transformers running food101) to classify meals with zero API costs, Gemini-powered portion reasoning, Retrieval-Augmented Generation (RAG) for scientific diet protocols, and a voice-enabled coaching assistant with speech recognition.",
-    tech: "React, Vite, Node.js, Express, Gemini AI, Local ML, Firebase",
-    tags: ["Local ML / ViT", "Google Gemini API", "RAG Pipeline", "Web Speech API"],
+    icon: "📝",
+    title: "Markflow",
+    tagline: "High-Performance Markdown Authoring & Real-Time Publishing Pipeline",
+    desc: "A dual-engine markdown ecosystem featuring a concurrent Go (Gin) backend, AST-driven live split preview, and a native VS Code extension.",
+    longDesc: "Markflow is built for technical authors, engineering teams, and documentarians who find web markdown tools bloated and slow. It combines a lightweight, high-concurrency Go (Gin) microservice backend with a native VS Code extension and web editor powered by @markflow/markdown-core. Features sub-millisecond split-pane AST preview rendering, real-time reading telemetry and document hierarchy trees, automated grammar linting, inline asset upload pipelines, and clean PDF/HTML export generation with custom typography themes.",
+    tech: "Go, Gin, TypeScript, VS Code API, Markdown AST, Tailwind CSS",
+    tags: ["Go (Gin)", "Markdown AST", "VS Code Extension", "Fast Parser", "Publishing"],
     features: [
-      "Local ML Food Scanner: On-device Vision Transformer (food101) classifies food with 0 API costs",
-      "Pragmatic AI: Gemini reasoning estimates exact calories & macros from portion text",
-      "Diet RAG Pipeline: In-memory cosine vector search grounding meal plans in nutrition science",
-      "Voice-Enabled AI Coach: Contextual chat assistant searching user Firestore workout logs",
-      "BMR/TDEE calculation engine generating tailored 4-day resistance splits",
-      "Brutalist, dark neumorphic aesthetic with weekly streak & consistency analytics"
+      "Concurrent Go (Gin) API: Handles lightning-fast document persistence, asset staging, and grammar pipelines",
+      "Synchronized Split-Pane Live Preview: Sub-millisecond AST token rendering matching typing velocity",
+      "Real-Time Document Telemetry: Live reading time, word count, flesch readability scores, and heading outline tree",
+      "Syntax Highlighted Fenced Blocks: Rich highlighting across 40+ languages with one-click code copy",
+      "Multi-Format Export Engine: Generates publication-ready standalone HTML bundles and styled PDFs",
+      "Native VS Code Extension: Full workspace integration with custom keybindings and formatting shortcuts"
     ],
-    architecture: `[React / Vite Client (Neumorphic Dark UI)]
-        │
-        ▼ (REST / Voice-to-Text Audio Web Speech API)
-[Node.js & Express API Server]
-        │
-        ├─► [Local ML: @xenova/transformers (ViT Vision + MiniLM Embeddings)]
-        ├─► [Google Gemini 1.5 Flash API (Portion Reasoning & Workout Planner)]
-        ├─► [Firebase Firestore & Firebase Auth]
-        └─► [node-cron (Scheduled Habit Reminders & Push Notifications)]`,
-    link: "https://github.com/abhi-v017/aesthetix",
-    liveUrl: "https://aesthetix-lime.vercel.app/dashboard",
+    architecture: `[Markdown Source (.md)] ──► [VS Code Extension / Web Editor]
+                                     │
+           ┌─────────────────────────┴─────────────────────────┐
+           ▼                                                   ▼
+[Local AST Tokenizer & Preview]                    [Go + Gin Microservice Backend]
+ (Split-pane instant render)                                   │
+                                           ┌───────────────────┴───────────────────┐
+                                           ▼                                       ▼
+                                [Grammar & Linter Worker]              [HTML/PDF Export Pipeline]`,
+    link: "https://github.com/abhi-v017/markflow",
     tape: "tape-pink",
-    inProgress: false,
-    screenshots: [
-      {
-        url: "https://raw.githubusercontent.com/abhi-v017/aesthetix/main/docs/dashboard.png",
-        label: "Dashboard"
-      },
-      {
-        url: "https://raw.githubusercontent.com/abhi-v017/aesthetix/main/docs/diet.png",
-        label: "Diet RAG Plan"
-      },
-      {
-        url: "https://raw.githubusercontent.com/abhi-v017/aesthetix/main/docs/scanner.png",
-        label: "Food Scanner"
-      },
-      {
-        url: "https://raw.githubusercontent.com/abhi-v017/aesthetix/main/docs/coach.png",
-        label: "AI Coach Chat"
-      }
-    ]
+    inProgress: false
   },
   {
     id: 3,
     icon: "🎨",
     title: "Blynk",
     tagline: "Customizable Link-in-Bio Creator Canvas with Live Preview",
-    desc: "A tactile link-in-bio platform with full control over typography, backgrounds, buttons, and real-time previews.",
+    desc: "An expressive link-in-bio platform with tactile personalization, theme engines, drag-and-drop reordering, and live preview parity.",
     longDesc: "Unlike rigid one-column link lists, Blynk treats the creator profile as an expressive, customizable canvas. Engineered with Next.js 15 and Tailwind v4, it features an in-memory Zustand draft store, atomic username claiming via Firestore transactions, drag-and-drop link reordering (@dnd-kit), and a unified ProfileRenderer engine guaranteeing preview/publish parity.",
     tech: "Next.js 15, TypeScript, Tailwind v4, Zustand, Firebase",
-    tags: ["Next.js 15", "Design System", "Zustand Store", "Firestore Trans."],
+    tags: ["Next.js 15", "Design System", "Zustand Store", "Firestore Trans.", "@dnd-kit"],
     features: [
       "Atomic username claiming: Firestore transaction guarantees 0 duplicate claims",
       "Unified ProfileRenderer engine ensuring 100% visual parity between preview & live page",
@@ -138,7 +99,7 @@ const PROJECTS: ProjectData[] = [
                                         ▼
                                  [Cloud Firestore]`,
     link: "https://github.com/abhi-v017/blynk",
-    liveUrl: "https://blynk.page",
+    liveUrl: "https://aesthetix-lime.vercel.app/dashboard",
     tape: "tape-yellow",
     inProgress: false,
     image: blyncImg,
@@ -147,11 +108,11 @@ const PROJECTS: ProjectData[] = [
     id: 4,
     icon: "⚙️",
     title: "Distributed MapReduce",
-    tagline: "Fault-Tolerant Distributed Data Processing Framework",
-    desc: "A from-scratch MapReduce engine over gRPC with worker heartbeat tracking and crash resilience.",
+    tagline: "Fault-Tolerant Distributed Data Processing Framework over gRPC",
+    desc: "A from-scratch MapReduce engine over gRPC with worker heartbeat tracking, automatic failover, and benchmarked speedups.",
     longDesc: "Modeled after Google's MapReduce architecture, this framework distributes large-scale data processing jobs across worker processes over gRPC with Protocol Buffers. It features a central Coordinator managing task queues, deterministic intermediate hashing, a 10-second worker heartbeat timeout with automatic task reassignment, and proven benchmarks on 300,000+ line corpora.",
     tech: "Python 3, gRPC, Protocol Buffers, Concurrency, Matplotlib",
-    tags: ["Distributed Systems", "gRPC", "Fault Tolerance", "Protobuf"],
+    tags: ["Distributed Systems", "gRPC", "Fault Tolerance", "Protobuf", "Concurrency"],
     features: [
       "Coordinator process managing map/reduce task assignment to worker processes over gRPC",
       "Automatic Fault Tolerance: 10s worker timeout triggers instant reassignment to healthy nodes",
@@ -176,7 +137,7 @@ const PROJECTS: ProjectData[] = [
     inProgress: false,
     screenshots: [
       {
-        url: "https://raw.githubusercontent.com/abhi-v017/-distributed-mapreduce/main/benchmark.png",
+        url: "https://raw.githubusercontent.com/abhi-v017/distributed-mapreduce/main/benchmark.png",
         label: "Benchmark Speedup Chart"
       }
     ]
@@ -184,63 +145,67 @@ const PROJECTS: ProjectData[] = [
   {
     id: 5,
     icon: "⚡",
-    title: "Language & Compiler",
-    tagline: "Bytecode Compiler & Virtual Machine from Scratch",
-    desc: "A custom programming language featuring a handwritten lexer, recursive-descent parser, and stack VM.",
-    longDesc: "Built to master language engineering and low-level compilation pipelines. Includes a handwritten scanner emitting typed token streams, an AST-generating recursive-descent parser, an intermediate bytecode generator, and an efficient stack-based virtual machine evaluating bytecode instructions.",
-    tech: "C++ / Systems, Lexer, Parser, AST, Bytecode VM",
-    tags: ["Compilers", "Systems Programming", "AST", "Virtual Machine"],
+    title: "CacheMesh",
+    tagline: "Distributed In-Memory Caching Mesh with Consistent Hashing & Replication",
+    desc: "A resilient, high-throughput in-memory distributed cache implementing consistent hashing rings, active partition replication, and LRU eviction.",
+    longDesc: "CacheMesh is a fault-tolerant, horizontally scalable in-memory caching engine engineered to handle extreme read-heavy microservice workloads. Utilizing a consistent hashing ring with configurable virtual nodes (vnodes), it minimizes key redistribution to under 1/N on node additions or failures. Features primary-secondary partition replication, background gossip health monitoring, dual LRU/TTL memory-bound eviction sweeps, and sub-millisecond retrieval latency over a custom lightweight TCP protocol.",
+    tech: "Node.js / TypeScript, Consistent Hashing, TCP Protocol, Docker, LRU Cache",
+    tags: ["Distributed Cache", "Consistent Hashing", "High Availability", "Virtual Nodes", "TCP Protocol"],
     features: [
-      "Handwritten lexical scanner emitting zero-dependency token streams with line-column tracking",
-      "Recursive-descent parser constructing typed Abstract Syntax Trees with error recovery",
-      "Bytecode compiler translating AST nodes into compact, high-efficiency opcodes",
-      "Stack-based virtual machine executing bytecode with register emulation and memory checks"
+      "Consistent Hashing Ring with MD5/Murmur3 virtual nodes (vnodes) ensuring uniform key distribution",
+      "Sub-millisecond retrieval latency with thread-safe in-memory key-value dictionary engine",
+      "Active Replication & Auto-Failover: Primary nodes replicate to successor nodes to survive crashes",
+      "Dual Memory Eviction: High-efficiency doubly-linked LRU eviction paired with TTL sweep ticks",
+      "Self-Healing Cluster Gossip: Automatic node heartbeat checks and transparent topology discovery",
+      "Custom TCP wire protocol and lightweight client SDK supporting get, set, delete, and ping"
     ],
-    architecture: `[Source Code (.txt)] ──► [Lexer (Token Stream)]
-                               │
-                               ▼
-                   [Recursive Descent Parser]
-                               │
-                               ▼
-                   [Abstract Syntax Tree (AST)]
-                               │
-                               ▼
-                   [Bytecode Compiler & OpCodes]
-                               │
-                               ▼
-                   [Stack-Based Virtual Machine (VM Execution)]`,
-    link: "",
+    architecture: `[Client Request (GET/SET key)] ──► [CacheMesh Router / Client SDK]
+                                            │
+                             Consistent Hash Ring (MD5 / Murmur3)
+                                            ▼
+                      ┌─────────────────────┼─────────────────────┐
+                      ▼                     ▼                     ▼
+               [Cache Node A]        [Cache Node B]        [Cache Node C]
+                 (Primary)             (Replica)             (Primary)
+                      │                     │                     │
+                      └─► [LRU Store]       └─► [LRU Store]       └─► [LRU Store]`,
+    link: "https://github.com/abhi-v017/cachemesh",
     tape: "tape-yellow",
-    inProgress: true,
+    inProgress: false
   },
   {
     id: 6,
-    icon: "🔥",
-    title: "Streax",
-    tagline: "Behavioral Momentum & Habit Consistency Startup",
-    desc: "A proprietary startup platform designed around behavioral momentum, streak retention, and social accountability.",
-    longDesc: "Habit formation is fundamentally about psychological momentum. Streax implements the 'never miss twice' principle with tactile visual check-ins, heatmap visualizations, streak freeze mechanics, and progress analytics to help developers and creators stay consistent.",
-    tech: "Next.js, React Native, Supabase, Tailwind CSS",
-    tags: ["Startup", "Gamification", "Habit Science", "Mobile & Web"],
+    icon: "🎧",
+    title: "Vibin",
+    tagline: "Ambient Collaborative Soundscape & Real-Time Audio Session Engine",
+    desc: "A real-time ambient soundscape generator and synchronized listening room built with Web Audio API, WebSockets, and spatial audio panning.",
+    longDesc: "Vibin is an ambient audio sanctuary crafted for developers, creators, and remote teams entering deep work flow states. Built on the Web Audio API and real-time WebSockets, it allows users to weave custom soundscapes—layering binaural beats, generative rainfall, vinyl crackle, warmth filters, and lo-fi chords. Users can host or join synchronized multi-user vibe rooms, pan sound sources in 2D stereo space, and watch a real-time canvas spectrum analyzer bounce to the audio signal.",
+    tech: "React, TypeScript, Web Audio API, WebSockets, Tailwind CSS, Framer Motion",
+    tags: ["Web Audio API", "Real-Time", "WebSockets", "Spatial Audio", "Generative Sound"],
     features: [
-      "Tactile paper-style check-in mechanics with streak retention soundscapes & animations",
-      "Interactive 365-day consistency heatmap tracking weekly and monthly habit momentum",
-      "Streak Shield & Freeze mechanics forgiving single-day accidental lapses",
-      "Offline-first sync engine with optimistic client updates and cloud persistence"
+      "Multi-Track Ambient Soundboard: Layer generative rain, crackling campfire, cafe murmur, and lo-fi pads",
+      "Web Audio API Node Graph: Real-time biquad filtering, stereophonic spatial panning, and gain modulation",
+      "Real-Time Listening Rooms: Synchronized playback and soundboard presets across users via WebSockets",
+      "Dynamic Audio Visualizer: HTML5 Canvas frequency spectrum analyzer reacting dynamically to FFT output",
+      "Deep Work Flow Timer: Integrated Pomodoro cycle altering acoustic intensity based on focus intervals",
+      "Tactile UI Controls: Neumorphic rotary volume knobs, toggle switches, and warm dark mode palette"
     ],
-    architecture: `[User Habit Engine] ──► [Optimistic Behavioral State Machine]
-                                  │
-            ┌─────────────────────┴─────────────────────┐
-            ▼                                           ▼
-[Offline-first PWA / Local Storage]            [Milestone & Streak Freezes]
-            │                                           │
-            └─────────────────────┬─────────────────────┘
-                                  ▼
-                    [Consistency Analytics & Sync]`,
-    link: "",
+    architecture: `[Web Audio Engine (AudioContext)]
+       │
+       ├─► [Generative Ambient Nodes (Rain / Chords / Noise)] ──► [Biquad Filter]
+       ├─► [Synced Audio Stream (WebSockets / Socket.io)]     ──► [Stereo Panner]
+       │                                                              │
+       └──────────────────────────────┬───────────────────────────────┘
+                                      ▼
+                      [GainNode (Master Volume & EQ)]
+                                      │
+                      ┌───────────────┴───────────────┐
+                      ▼                               ▼
+            [AudioDestination (Speakers)]    [Canvas Spectrum Visualizer]`,
+    link: "https://github.com/abhi-v017/vibin",
     tape: "tape-pink",
-    inProgress: true,
-  },
+    inProgress: false
+  }
 ];
 
 export const Works = () => {
@@ -254,7 +219,7 @@ export const Works = () => {
         </span>
         <h2 className="text-4xl md:text-5xl font-serif font-bold dark:text-white">Projects I'm building</h2>
         <p className="text-ink-soft dark:text-neutral-200 mt-4 max-w-xl mx-auto text-lg">
-          A mix of production applications, distributed systems, and experimental tools I'm currently working on.
+          A mix of production developer tools, distributed systems, and real-time audio applications.
         </p>
         <span className="font-hand text-xl text-terra dark:text-coral inline-block mt-3 -rotate-1">
           click any project to open its dossier & preview ✨

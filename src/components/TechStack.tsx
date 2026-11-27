@@ -77,7 +77,7 @@ const ALL_SKILLS: TechSkill[] = [
     ],
     role: "Core Frontend",
     tilt: "rotate-[1deg]",
-    associatedProject: { name: "howudoin & Blynk" },
+    associatedProject: { name: "Blynk & RepoLenz", url: "https://github.com/abhi-v017/blynk" },
     accentColor: "#61DAFB"
   },
   {
@@ -155,7 +155,7 @@ const ALL_SKILLS: TechSkill[] = [
     ],
     role: "Backend Runtime",
     tilt: "rotate-[1deg]",
-    associatedProject: { name: "howudoin & Aesthetix" },
+    associatedProject: { name: "CacheMesh & RepoLenz", url: "https://github.com/abhi-v017/cachemesh" },
     accentColor: "#4ADE80"
   },
   {
@@ -174,7 +174,7 @@ const ALL_SKILLS: TechSkill[] = [
     ],
     role: "Daily Driver",
     tilt: "rotate-[-2deg]",
-    associatedProject: { name: "howudoin & Blynk" },
+    associatedProject: { name: "Blynk & RepoLenz", url: "https://github.com/abhi-v017/blynk" },
     accentColor: "#FACC15"
   },
   {
@@ -231,7 +231,7 @@ const ALL_SKILLS: TechSkill[] = [
     ],
     role: "Cloud Platform",
     tilt: "rotate-[2deg]",
-    associatedProject: { name: "Blynk & howudoin" },
+    associatedProject: { name: "Blynk & Cloud Services", url: "https://github.com/abhi-v017/blynk" },
     accentColor: "#F59E0B"
   },
   {
@@ -328,7 +328,7 @@ const ALL_SKILLS: TechSkill[] = [
     ],
     role: "Systems Core",
     tilt: "rotate-[-1deg]",
-    associatedProject: { name: "Language & Compiler" },
+    associatedProject: { name: "Distributed Systems & Kernels", url: "https://github.com/abhi-v017/distributed-mapreduce" },
     accentColor: "#A8B9CC"
   },
   {

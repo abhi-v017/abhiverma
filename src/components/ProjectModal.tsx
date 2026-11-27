@@ -10,13 +10,11 @@ import {
   Sparkles, 
   Terminal, 
   Layers, 
-  Cpu, 
   CheckCircle2, 
   ArrowRight,
   Code2,
   Images,
-  Flame,
-  MessageSquare
+  Flame
 } from "lucide-react";
 
 export interface ProjectData {
@@ -171,7 +169,7 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
                   : "bg-paper/60 dark:bg-[#1E1B18] text-ink-soft dark:text-neutral-200 hover:text-ink dark:hover:text-white"
               }`}
             >
-              <Sparkles size={16} /> Visual Showcase & Screenshots
+              <Sparkles size={16} /> Visual Showcase & Simulation
             </button>
             <button
               onClick={() => setActiveTab("architecture")}
@@ -206,6 +204,7 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
                     {project.screenshots && project.screenshots.length > 0 ? (
                       <div>
                         <div className="relative w-full aspect-video sm:aspect-[16/10] overflow-hidden rounded-lg bg-[#0F0E0D] border border-ink/10 flex items-center justify-center">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={currentScreenshot?.url}
                             alt={currentScreenshot?.label || project.title}
@@ -285,11 +284,11 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
                   <div className="mt-4 space-y-2 font-sans text-sm text-ink-soft dark:text-neutral-200">
                     <p className="flex items-start gap-2">
                       <span className="text-terra font-bold">→</span>
-                      <span><strong>State Integrity:</strong> Clear separation of concerns with atomic operations.</span>
+                      <span><strong>State Integrity:</strong> Strict boundary isolation with deterministic execution pipelines.</span>
                     </p>
                     <p className="flex items-start gap-2">
                       <span className="text-terra font-bold">→</span>
-                      <span><strong>Reliability:</strong> Fail-safe fallbacks preventing single points of failure.</span>
+                      <span><strong>Reliability:</strong> Fail-safe fallbacks preventing single points of failure across microservices.</span>
                     </p>
                   </div>
                 </div>
@@ -388,82 +387,361 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
 
 const CreativeMockup = ({ project }: { project: ProjectData }) => {
   switch (project.id) {
-    case 5: // Compiler from Scratch
+    case 1: // RepoLenz (VS Code Visual Dependency Graph & AST Explorer)
       return (
-        <div className="w-full aspect-video sm:aspect-[16/10] rounded-lg bg-[#11100F] text-[#38BDF8] p-4 flex flex-col justify-between font-mono text-[11px] sm:text-xs border border-ink/20">
+        <div className="w-full aspect-video sm:aspect-[16/10] rounded-xl bg-[#0F1117] text-[#93C5FD] p-3.5 sm:p-5 flex flex-col justify-between font-mono text-[11px] sm:text-xs border border-white/10 shadow-inner select-none">
+          {/* Header Bar */}
+          <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
+            <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+              </div>
+              <span className="text-neutral-400 font-sans text-xs flex items-center gap-1.5 ml-1">
+                <span className="text-terra dark:text-coral font-bold">RepoLenz</span>
+                <span className="text-neutral-600">|</span>
+                <span className="text-neutral-300">workspace.dag.tsx</span>
+              </span>
+            </div>
+            <div className="flex items-center gap-2 text-[10px]">
+              <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                ✓ 0 Cycles Detected
+              </span>
+              <span className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 hidden sm:inline-block">
+                ⚡ Blast Radius: 4 nodes
+              </span>
+            </div>
+          </div>
+
+          {/* Simulated React Flow Visual Canvas */}
+          <div className="relative my-2 py-3 px-2 rounded-lg bg-[#0A0C10] border border-white/5 flex-grow flex items-center justify-center overflow-hidden">
+            {/* Background Grid Dots */}
+            <div 
+              className="absolute inset-0 opacity-15 pointer-events-none" 
+              style={{ 
+                backgroundImage: "radial-gradient(#60A5FA 1px, transparent 1px)", 
+                backgroundSize: "16px 16px" 
+              }} 
+            />
+
+            {/* Interactive Graph Node Clusters */}
+            <div className="relative z-10 w-full max-w-md flex flex-col items-center gap-3">
+              {/* Root Target Node */}
+              <div className="px-3.5 py-1.5 rounded-xl bg-blue-600/20 border border-blue-400/60 text-white shadow-lg shadow-blue-500/10 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
+                <span className="font-semibold text-xs text-blue-200">src/core/engine.ts</span>
+                <span className="text-[9px] px-1.5 py-0.5 rounded bg-blue-500/30 text-blue-300">target</span>
+              </div>
+
+              {/* Connecting Divergent Arrows */}
+              <div className="flex items-center justify-around w-full text-neutral-500 text-[10px]">
+                <span>↙ import</span>
+                <span>↓ imports</span>
+                <span>↘ re-exports</span>
+              </div>
+
+              {/* Downstream Child Nodes */}
+              <div className="grid grid-cols-3 gap-2 w-full text-center">
+                <div className="p-2 rounded-lg bg-neutral-900/90 border border-neutral-700/60 hover:border-blue-400/50 transition-colors">
+                  <span className="text-amber-300 block font-medium truncate">parser/ast.ts</span>
+                  <span className="text-[9px] text-neutral-400">AST Extractor</span>
+                </div>
+                <div className="p-2 rounded-lg bg-neutral-900/90 border border-emerald-500/40 hover:border-emerald-400 transition-colors">
+                  <span className="text-emerald-300 block font-medium truncate">graph/dag.ts</span>
+                  <span className="text-[9px] text-neutral-400">Cycle Checker</span>
+                </div>
+                <div className="p-2 rounded-lg bg-neutral-900/90 border border-purple-500/40 hover:border-purple-400 transition-colors">
+                  <span className="text-purple-300 block font-medium truncate">views/canvas.tsx</span>
+                  <span className="text-[9px] text-neutral-400">React Flow UI</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Telemetry Footer */}
+          <div className="flex items-center justify-between text-[10px] text-neutral-400 pt-2 border-t border-white/10">
+            <span className="text-neutral-300">AST Cache: 142 files in-memory (11ms)</span>
+            <span className="text-terra dark:text-coral font-medium">100% Offline · Zero Telemetry</span>
+          </div>
+        </div>
+      );
+
+    case 2: // Markflow (Dual-engine Markdown Workspace & Live Split Preview)
+      return (
+        <div className="w-full aspect-video sm:aspect-[16/10] rounded-xl bg-[#141416] text-neutral-200 p-3.5 sm:p-5 flex flex-col justify-between font-mono text-[11px] sm:text-xs border border-white/10 shadow-inner select-none">
+          {/* Header Bar */}
+          <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
+            <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+              </div>
+              <span className="text-neutral-300 font-sans text-xs ml-1 flex items-center gap-1.5">
+                <span className="text-terra dark:text-coral font-bold">Markflow Studio</span>
+                <span className="text-neutral-600">|</span>
+                <span className="text-neutral-400">README.md · Split Mode</span>
+              </span>
+            </div>
+            <div className="flex items-center gap-2 text-[10px]">
+              <span className="text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
+                Live AST: 0.3ms
+              </span>
+            </div>
+          </div>
+
+          {/* Split Pane Editor & Rendered Output */}
+          <div className="grid grid-cols-2 gap-2.5 my-2 flex-grow overflow-hidden">
+            {/* Left: Source Markdown Editor */}
+            <div className="p-3 rounded-lg bg-[#0C0D0E] border border-white/5 font-mono text-[10px] sm:text-[11px] leading-relaxed text-neutral-300 flex flex-col justify-between">
+              <div className="space-y-1">
+                <p><span className="text-neutral-500">01</span> <span className="text-coral font-bold"># Distributed Pipeline</span></p>
+                <p><span className="text-neutral-500">02</span> <span className="text-amber-300">&gt; High-concurrency Go + Gin backend</span></p>
+                <p><span className="text-neutral-500">03</span> <span className="text-neutral-500">```go</span></p>
+                <p><span className="text-neutral-500">04</span> <span className="text-blue-400">func</span> <span className="text-amber-200">RenderAST</span>(doc *Doc) <span className="text-emerald-400">error</span> &#123;</p>
+                <p><span className="text-neutral-500">05</span>   <span className="text-blue-400">return</span> engine.Compile(doc)</p>
+                <p><span className="text-neutral-500">06</span> &#125;</p>
+                <p><span className="text-neutral-500">07</span> <span className="text-neutral-500">```</span></p>
+              </div>
+              <span className="text-[9px] text-neutral-500 border-t border-white/5 pt-1">Markdown Core v2.1</span>
+            </div>
+
+            {/* Right: Live Rendered Output */}
+            <div className="p-3 rounded-lg bg-[#FAF7F2] dark:bg-[#1E1C1A] text-ink dark:text-neutral-100 border border-ink/10 dark:border-white/10 font-sans text-[10px] sm:text-[11px] flex flex-col justify-between">
+              <div>
+                <h4 className="font-serif font-bold text-sm sm:text-base text-ink dark:text-white mb-1">
+                  Distributed Pipeline
+                </h4>
+                <div className="pl-2 border-l-2 border-terra dark:border-coral text-ink-soft dark:text-neutral-300 italic mb-2 text-[10px]">
+                  High-concurrency Go + Gin backend
+                </div>
+                <div className="p-2 rounded bg-paper dark:bg-[#121110] border border-ink/10 dark:border-white/5 font-mono text-[10px] text-emerald-600 dark:text-emerald-400">
+                  <span>func RenderAST(doc *Doc) error</span>
+                </div>
+              </div>
+              <div className="flex items-center justify-between text-[9px] text-ink-soft dark:text-neutral-400 border-t border-ink/10 dark:border-white/10 pt-1">
+                <span>Words: 842 · Read: 3m</span>
+                <span className="text-terra dark:text-coral font-bold">[PDF / HTML Export]</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Telemetry Footer */}
+          <div className="flex items-center justify-between text-[10px] text-neutral-400 pt-2 border-t border-white/10">
+            <span>Backend: Go (Gin) microservice</span>
+            <span className="text-emerald-400">VS Code Extension · Split Pane Sync</span>
+          </div>
+        </div>
+      );
+
+    case 3: // Blynk (Customizable Link-in-Bio Canvas)
+      return (
+        <div className="w-full aspect-video sm:aspect-[16/10] rounded-xl bg-[#1A1816] text-neutral-200 p-3.5 sm:p-5 flex flex-col justify-between font-sans border border-white/10 shadow-inner select-none">
+          {/* Header Bar */}
+          <div className="flex items-center justify-between border-b border-white/10 pb-2">
+            <div className="flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse" />
+              <span className="font-serif font-bold text-sm text-white">
+                Blynk Creator Canvas · Live Preview
+              </span>
+            </div>
+            <span className="font-hand text-terra dark:text-coral text-sm">
+              Theme: Midnight Ember ✨
+            </span>
+          </div>
+
+          {/* Center Mobile Simulator Frame */}
+          <div className="my-2 flex justify-center items-center flex-grow">
+            <div className="w-full max-w-[260px] sm:max-w-[280px] p-3 rounded-2xl bg-[#0F0E0D] border border-white/15 shadow-2xl flex flex-col items-center text-center">
+              <div className="w-10 h-10 rounded-full bg-terra/20 border border-terra flex items-center justify-center font-serif font-bold text-sm text-terra mb-1.5">
+                AV
+              </div>
+              <span className="font-bold text-xs text-white">@abhishek</span>
+              <span className="text-[10px] text-neutral-400 mb-2.5">Code with Purpose · Full-Stack & Systems</span>
+
+              {/* Draggable Reorderable Links */}
+              <div className="space-y-1.5 w-full text-[11px]">
+                <div className="p-2 rounded-xl bg-[#1C1A18] hover:bg-[#25221F] border border-white/10 text-white font-medium flex items-center justify-between transition-colors">
+                  <span className="text-neutral-500 font-mono text-[9px]">⋮⋮</span>
+                  <span>RepoLenz on Marketplace</span>
+                  <span className="text-neutral-500 text-[9px]">↗</span>
+                </div>
+                <div className="p-2 rounded-xl bg-[#1C1A18] hover:bg-[#25221F] border border-white/10 text-white font-medium flex items-center justify-between transition-colors">
+                  <span className="text-neutral-500 font-mono text-[9px]">⋮⋮</span>
+                  <span>GitHub Repositories</span>
+                  <span className="text-neutral-500 text-[9px]">↗</span>
+                </div>
+                <div className="p-2 rounded-xl bg-[#1C1A18] hover:bg-[#25221F] border border-white/10 text-white font-medium flex items-center justify-between transition-colors">
+                  <span className="text-neutral-500 font-mono text-[9px]">⋮⋮</span>
+                  <span>Distributed Systems Notes</span>
+                  <span className="text-neutral-500 text-[9px]">↗</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Telemetry Footer */}
+          <div className="flex items-center justify-between text-[10px] text-neutral-400 pt-2 border-t border-white/10">
+            <span>● Zustand Draft Store (In-Memory)</span>
+            <span className="text-amber-400">Firestore Atomic Transactions</span>
+          </div>
+        </div>
+      );
+
+    case 4: // Distributed MapReduce
+      return (
+        <div className="w-full aspect-video sm:aspect-[16/10] rounded-xl bg-[#0C0E14] text-[#38BDF8] p-3.5 sm:p-5 flex flex-col justify-between font-mono text-[11px] sm:text-xs border border-white/10 shadow-inner select-none">
+          {/* Header Bar */}
           <div className="flex items-center justify-between border-b border-white/10 pb-2 text-neutral-400">
             <div className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
               <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
               <span className="ml-2 font-mono text-[11px] text-neutral-300">
-                compiler@dev:~/lang$
+                coordinator@cluster:~/mapreduce$
               </span>
             </div>
-            <span className="text-amber-400 font-bold text-[10px]">VM EXECUTION</span>
+            <span className="text-amber-400 font-bold text-[10px]">gRPC CLUSTER ACTIVE</span>
           </div>
 
-          <div className="space-y-1.5 py-1 text-neutral-300 font-mono">
+          {/* Terminal Logs & Benchmarks */}
+          <div className="space-y-1.5 py-2 text-neutral-300 font-mono text-[10px] sm:text-[11px] leading-relaxed">
             <p className="text-white">
-              $ <span className="text-emerald-400">./compiler run script.txt</span>
+              $ <span className="text-emerald-400">python3 run_demo.py --workers 3 --corpus 300k.txt</span>
             </p>
-            <p className="text-neutral-400">[Lexer] Emitted 48 tokens (0 errors)</p>
+            <p className="text-neutral-400">[Coordinator] Master listening on gRPC port :50051</p>
             <p className="text-neutral-300">
-              [Parser] AST constructed · Depth: 6 · Nodes: 24
+              [Heartbeat] Worker 1 (pid: 4012), Worker 2 (pid: 4013), Worker 3 (pid: 4014) ACTIVE
             </p>
             <p className="text-amber-300">
-              [Compiler] Generated 18 Bytecode Instructions
+              [Map Phase] M=8 partitions dispatched · 300,000 lines processed
+            </p>
+            <p className="text-neutral-300">
+              [Fault-Tolerance] Worker 2 timeout ping: 0.3ms (threshold: 10.0s) · 0 crashes
             </p>
             <p className="text-emerald-400 font-bold">
-              [VM] Stack Evaluated: RESULT = 42 (0.04ms)
+              [Reduce Phase] Merged intermediate buckets into mr-out-*.txt [6.62s vs 1 worker 13.69s]
             </p>
           </div>
 
+          {/* Bottom Telemetry Footer */}
           <div className="flex items-center justify-between text-[10px] text-neutral-400 pt-2 border-t border-white/10">
-            <span>Recursive-Descent Parser</span>
-            <span className="text-emerald-400">Stack Bytecode VM</span>
+            <span>Protocol: Protocol Buffers v3</span>
+            <span className="text-emerald-400 font-bold">Fault Tolerance & Sublinear Speedup</span>
           </div>
         </div>
       );
 
-    case 6: // Streax (Habit Tracker Startup)
+    case 5: // CacheMesh (Consistent Hashing Ring & Distributed In-Memory Cache)
       return (
-        <div className="w-full aspect-video sm:aspect-[16/10] rounded-lg bg-[#FAF7F2] dark:bg-[#141312] p-4 flex flex-col justify-between border border-ink/10 dark:border-cream/10 font-sans">
-          <div className="flex items-center justify-between border-b border-ink/10 dark:border-cream/10 pb-2">
+        <div className="w-full aspect-video sm:aspect-[16/10] rounded-xl bg-[#0D1117] text-[#7EE787] p-3.5 sm:p-5 flex flex-col justify-between font-mono text-[11px] sm:text-xs border border-white/10 shadow-inner select-none">
+          {/* Header Bar */}
+          <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <div className="flex items-center gap-2">
-              <Flame size={18} className="text-terra fill-terra" />
-              <span className="font-serif font-bold text-sm text-ink dark:text-cream">
-                Streax · Momentum Engine
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="text-white font-sans text-xs font-semibold">
+                CacheMesh Cluster Monitor · Ring Topology
               </span>
             </div>
-            <span className="font-hand text-lg text-terra font-bold rotate-2">
-              42 Days Streak 🔥
+            <span className="text-amber-400 text-[10px] bg-amber-400/10 px-2 py-0.5 rounded-full border border-amber-400/20">
+              256 Virtual Nodes (vnodes)
             </span>
           </div>
 
-          {/* Weekly Heatmap Stamps */}
-          <div className="py-2">
-            <span className="text-[11px] text-ink-soft dark:text-cream/60 block mb-2 font-medium">
-              Daily Code Sessions & Goals
+          {/* Cluster Node Distribution Gauges */}
+          <div className="my-2 p-2.5 rounded-lg bg-[#161B22] border border-white/5 space-y-2">
+            <div className="text-[10px] text-neutral-400 flex justify-between">
+              <span>Cluster Node Distribution</span>
+              <span className="text-emerald-400">Balance: 99.4% uniform</span>
+            </div>
+            <div className="grid grid-cols-3 gap-2 text-center text-[10px]">
+              <div className="p-1.5 rounded bg-black/40 border border-emerald-500/30">
+                <span className="text-white block font-medium">Node A (Primary)</span>
+                <span className="text-emerald-400">86 vnodes (33.5%)</span>
+              </div>
+              <div className="p-1.5 rounded bg-black/40 border border-blue-500/30">
+                <span className="text-white block font-medium">Node B (Replica)</span>
+                <span className="text-blue-400">85 vnodes (33.2%)</span>
+              </div>
+              <div className="p-1.5 rounded bg-black/40 border border-purple-500/30">
+                <span className="text-white block font-medium">Node C (Primary)</span>
+                <span className="text-purple-400">85 vnodes (33.3%)</span>
+              </div>
+            </div>
+
+            {/* Live Operations Stream */}
+            <div className="text-[10px] font-mono space-y-1 text-neutral-300 pt-1 border-t border-white/5">
+              <p><span className="text-blue-400">SET</span> session:usr_9120 &rarr; Hash <span className="text-amber-300">0x8F3A2B</span> &rarr; routed to <span className="text-emerald-400">Node B</span> [0.12ms]</p>
+              <p><span className="text-emerald-400">GET</span> session:usr_9120 &rarr; <span className="text-emerald-300 font-bold">CACHE HIT</span> (0.08ms) · Replicated to Node C</p>
+            </div>
+          </div>
+
+          {/* Bottom Telemetry Footer */}
+          <div className="flex items-center justify-between text-[10px] text-neutral-400 pt-2 border-t border-white/10">
+            <span>Dual Eviction: LRU + TTL Sweep</span>
+            <span className="text-emerald-400">Sub-Millisecond Wire Protocol</span>
+          </div>
+        </div>
+      );
+
+    case 6: // Vibin (Ambient Collaborative Soundscape & Real-Time Audio)
+      return (
+        <div className="w-full aspect-video sm:aspect-[16/10] rounded-xl bg-[#171412] text-neutral-200 p-3.5 sm:p-5 flex flex-col justify-between font-sans border border-white/10 shadow-inner select-none">
+          {/* Header Bar */}
+          <div className="flex items-center justify-between border-b border-white/10 pb-2">
+            <div className="flex items-center gap-2">
+              <span className="text-lg">🎧</span>
+              <span className="font-serif font-bold text-sm text-white">
+                Vibin Room: #deep-work-cafe
+              </span>
+            </div>
+            <span className="font-hand text-terra dark:text-coral text-sm">
+              4 developers vibing in sync ☕
             </span>
-            <div className="grid grid-cols-7 gap-2">
-              {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((day) => (
+          </div>
+
+          {/* Soundboard Sliders & Spectrum Visualizer */}
+          <div className="my-2 p-3 rounded-lg bg-[#0F0D0C] border border-white/5 flex flex-col justify-between flex-grow">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <div className="p-2 rounded-lg bg-neutral-900/80 border border-white/5 flex flex-col items-center">
+                <span className="text-sm mb-1">🌧️</span>
+                <span className="text-[10px] text-neutral-300 font-medium">Rainfall</span>
+                <span className="text-[10px] text-terra dark:text-coral font-bold mt-1">78%</span>
+              </div>
+              <div className="p-2 rounded-lg bg-neutral-900/80 border border-white/5 flex flex-col items-center">
+                <span className="text-sm mb-1">☕</span>
+                <span className="text-[10px] text-neutral-300 font-medium">Cafe Ambience</span>
+                <span className="text-[10px] text-terra dark:text-coral font-bold mt-1">52%</span>
+              </div>
+              <div className="p-2 rounded-lg bg-neutral-900/80 border border-white/5 flex flex-col items-center">
+                <span className="text-sm mb-1">📻</span>
+                <span className="text-[10px] text-neutral-300 font-medium">Vinyl Static</span>
+                <span className="text-[10px] text-terra dark:text-coral font-bold mt-1">40%</span>
+              </div>
+              <div className="p-2 rounded-lg bg-neutral-900/80 border border-white/5 flex flex-col items-center">
+                <span className="text-sm mb-1">🎹</span>
+                <span className="text-[10px] text-neutral-300 font-medium">Lo-Fi Chords</span>
+                <span className="text-[10px] text-terra dark:text-coral font-bold mt-1">68%</span>
+              </div>
+            </div>
+
+            {/* Dynamic Equalizer Visualizer Bars */}
+            <div className="mt-3 pt-2 border-t border-white/5 flex items-end justify-center gap-1.5 h-10">
+              {[40, 65, 85, 50, 95, 70, 30, 80, 60, 90, 45, 75].map((h, idx) => (
                 <div
-                  key={day}
-                  className="flex flex-col items-center p-2 rounded-xl bg-paper dark:bg-[#201D1A] border border-ink/10 dark:border-cream/10"
-                >
-                  <span className="text-[10px] text-ink-soft dark:text-cream/50 mb-1">
-                    {day}
-                  </span>
-                  <Flame size={14} className="text-terra fill-terra" />
-                </div>
+                  key={idx}
+                  className="w-2 rounded-t-sm bg-gradient-to-t from-terra to-coral opacity-90 transition-all duration-300"
+                  style={{ height: `${h}%` }}
+                />
               ))}
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-xs text-ink-soft dark:text-cream/70 pt-2 border-t border-dashed border-ink/10 dark:border-cream/10">
-            <span>Milestone: 50 Days (84%)</span>
-            <span className="font-hand text-terra text-sm">never break the chain! ✍️</span>
+          {/* Bottom Telemetry Footer */}
+          <div className="flex items-center justify-between text-[10px] text-neutral-400 pt-2 border-t border-white/10">
+            <span>AudioContext: 44.1kHz · Spatial 2D Stereo</span>
+            <span className="text-terra dark:text-coral">Real-Time WebSockets</span>
           </div>
         </div>
       );
