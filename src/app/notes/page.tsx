@@ -60,7 +60,7 @@ export default function NotesPage() {
       desc: "Building the foundation of web pages.",
       tags: ["Frontend"],
       rotation: "rotate-2",
-      link: "https://drive.google.com/file/d/1ehekEhKsgdIPjmdRir-atr4H9uWXtXU4/view?usp=drive_link"
+      link: "https://drive.google.com/file/d/1NX85eDOuEgHaf9GuAnZzafCf3KUhyMsI/view?usp=drive_link"
     },
     {
       id: "CSS",
