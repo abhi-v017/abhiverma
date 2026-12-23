@@ -1,29 +1,8 @@
 import type { Metadata } from "next";
-import { Averia_Serif_Libre, Poppins, Caveat } from "next/font/google";
 import "./globals.css";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
+import { Providers } from "./providers";
 import logoImg from "@/assets/logo.png";
-
-const averia = Averia_Serif_Libre({ 
-  weight: ['400', '700'], 
-  subsets: ["latin"], 
-  variable: "--font-averia", 
-  display: "swap" 
-});
-
-const poppins = Poppins({ 
-  weight: ['300', '400', '500', '600'], 
-  subsets: ["latin"], 
-  variable: "--font-poppins", 
-  display: "swap" 
-});
-
-const caveat = Caveat({ 
-  weight: ['500', '700'], 
-  subsets: ["latin"], 
-  variable: "--font-caveat", 
-  display: "swap" 
-});
 
 export const metadata: Metadata = {
   title: "Abhishek Verma · Code with Purpose",
@@ -33,8 +12,6 @@ export const metadata: Metadata = {
   },
 };
 
-import { Providers } from "./providers";
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -42,7 +19,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${averia.variable} ${poppins.variable} ${caveat.variable} font-sans bg-cream text-ink antialiased transition-colors duration-500`}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:wght@400;700&family=Caveat:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap"
+        />
+      </head>
+      <body className="font-sans bg-cream text-ink antialiased transition-colors duration-500">
         <Providers>
           <ThemeSwitcher />
           <main className="min-h-screen">
