@@ -8,67 +8,89 @@ import {
   MapPin,
   Github,
   Linkedin,
+  Globe,
   ExternalLink,
   ArrowLeft,
   CheckCircle2,
   Award,
   Briefcase,
+  GraduationCap,
+  FileDown,
 } from "lucide-react";
 import { Footer } from "@/components/Footer";
+
+const DRIVE_RESUME_URL =
+  "https://drive.google.com/file/d/1BQEOVJ9FVSI0HCvtOtxFb5H_hFxgUnNR/view?usp=drive_link";
 
 const SKILL_GROUPS = [
   {
     label: "Languages",
-    items: "TypeScript, JavaScript (ES6+), Python 3, Go, SQL, C",
+    items: "JavaScript, TypeScript, Python, SQL, C",
   },
   {
-    label: "Frontend & Mobile",
-    items: "React 18, Next.js 15 (App Router), React Native, Tailwind CSS v3/v4, Framer Motion, Zustand",
+    label: "Frontend",
+    items: "React.js, Next.js, HTML5, CSS3, Tailwind CSS",
   },
   {
     label: "Backend & Systems",
-    items: "Node.js, Express.js, Go (Gin), gRPC, Protocol Buffers, Socket.io / WebSockets, VS Code API",
+    items: "Node.js, Express.js, REST APIs, TCP Sockets, gRPC, Protocol Buffers",
   },
   {
-    label: "Databases & Cloud",
-    items: "MongoDB, Firebase (Firestore Transactions & Admin SDK), AWS (S3, EC2, IAM), Cloudinary, Docker",
+    label: "Core CS",
+    items: "OOP, DBMS, Operating Systems, Computer Networks",
   },
   {
-    label: "AI & Tooling",
-    items: "RAG Pipelines, Google Gemini API, Local ML (@xenova/transformers), AST Parsing, React Flow, Git & GitHub",
+    label: "Databases & Caching",
+    items: "MongoDB, PostgreSQL, Prisma ORM, SQLite, Redis",
+  },
+  {
+    label: "Tools & Technologies",
+    items: "Git, GitHub, Docker, Linux, VS Code, Vitest",
   },
 ];
 
 const RESUME_PROJECTS = [
   {
     name: "RepoLenz",
-    subtitle: "VS Code Extension · TypeScript, React Flow, AST Parser, Node.js",
+    subtitle: "Codebase Intelligence Tool · TypeScript, Node.js, SQLite",
     link: "https://github.com/abhi-v017/repolenz",
-    live: "https://marketplace.visualstudio.com/items?itemName=abekdev.repolenz",
+    live: "https://repolenz.onrender.com/",
+    liveLabel: "repolenz.onrender.com",
     bullets: [
-      "Built and published a 100% offline codebase intelligence extension on the VS Code Marketplace mapping source files into interactive React Flow dependency DAGs.",
-      "Implemented AST-based import extraction, circular dependency cycle detection, and blast-radius impact analysis with live file watching.",
+      "Built a codebase analysis tool in TypeScript and Node.js, shipped as a web app, npm CLI and VS Code extension.",
+      "Implemented interactive dependency graphs with circular dependency detection and BFS-based impact analysis.",
     ],
   },
   {
-    name: "CacheMesh",
-    subtitle: "Distributed Cache · Node.js, TypeScript, Consistent Hashing, TCP, Docker",
-    link: "https://github.com/abhi-v017/cachemesh",
+    name: "Distributed MapReduce",
+    subtitle: "Distributed Computing · Python, gRPC, Multiprocessing",
+    link: "https://github.com/abhi-v017/distributed-mapreduce",
     bullets: [
-      "Designed a horizontally scalable in-memory cache using a consistent hashing ring with 256 virtual nodes to minimize key redistribution on node churn.",
-      "Added primary-replica partitioning, gossip health monitoring, dual LRU/TTL eviction, and a custom lightweight TCP wire protocol.",
+      "Built a distributed MapReduce framework in Python using gRPC and Protocol Buffers.",
+      "Implemented task scheduling, worker coordination, timeout detection and automatic task reassignment.",
+    ],
+  },
+  {
+    name: "Blynk",
+    subtitle: "Link-in-bio Platform · Next.js, React, TypeScript, Firebase",
+    link: "https://github.com/abhi-v017/blynk",
+    live: "https://blynk-c835.onrender.com/",
+    liveLabel: "blynk-c835.onrender.com",
+    bullets: [
+      "Developed a responsive platform with customizable themes and real-time profile previews.",
+      "Integrated Firebase Authentication, Firestore, and Cloudinary; implemented drag-and-drop link management.",
     ],
   },
 ];
 
 const EXPERIENCE = [
   {
-    role: "C Language Instructor",
+    role: "C Programming Instructor",
     organization: "Local College · Unnao, Uttar Pradesh",
-    duration: "2 Months",
+    duration: "Sep 2026 – Nov 2026",
     bullets: [
-      "Taught foundational C programming concepts including control flow, functions, arrays, pointers, structures, and dynamic memory allocation.",
-      "Guided students through hands-on lab exercises, debugging fundamentals, and structured problem-solving.",
+      "Taught C programming fundamentals to first-year BCA students, covering concepts from beginner to intermediate level.",
+      "Conducted practical coding sessions to help students understand programming concepts and develop logical thinking.",
     ],
   },
 ];
@@ -91,7 +113,7 @@ export default function ResumePage() {
 
   return (
     <>
-      <main className="pt-14 md:pt-20 pb-16 px-4 sm:px-8 max-w-4xl mx-auto">
+      <main className="pt-10 md:pt-16 pb-16 px-4 sm:px-8 max-w-4xl mx-auto">
         {/* Top Action Bar (Hidden when printing) */}
         <div className="no-print flex flex-wrap items-center justify-between gap-4 mb-8">
           <Link
@@ -102,10 +124,16 @@ export default function ResumePage() {
             <span>Back to portfolio</span>
           </Link>
 
-          <div className="flex items-center gap-3">
-            <span className="font-hand text-lg text-terra dark:text-coral hidden sm:inline -rotate-2">
-              print-ready &amp; clean ✨
-            </span>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={DRIVE_RESUME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn ghost inline-flex items-center gap-2 text-sm"
+            >
+              <FileDown size={16} />
+              <span>Original PDF (Drive)</span>
+            </a>
             <button
               type="button"
               onClick={handlePrint}
@@ -139,14 +167,14 @@ export default function ResumePage() {
                   Abhishek Verma
                 </h1>
                 <p className="text-base sm:text-lg text-terra dark:text-coral font-medium mt-1">
-                  Full-Stack &amp; Systems Engineer
+                  Software Developer
                 </p>
               </div>
 
               <div className="flex flex-wrap md:flex-col md:items-end gap-x-4 gap-y-1.5 text-xs sm:text-sm text-ink-soft dark:text-neutral-300">
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin size={14} className="text-terra dark:text-coral shrink-0" />
-                  Kanpur, Uttar Pradesh, India
+                  Kanpur, India
                 </span>
                 <a
                   href="mailto:vermabhi.017@gmail.com"
@@ -168,6 +196,15 @@ export default function ResumePage() {
             {/* Social / Profile Links Strip */}
             <div className="flex flex-wrap items-center gap-3 mt-4 pt-3 border-t border-ink/10 dark:border-white/10 text-xs font-mono">
               <a
+                href="https://linkedin.com/in/vermabhi017"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-ink dark:text-white hover:text-terra dark:hover:text-coral"
+              >
+                <Linkedin size={13} /> linkedin.com/in/vermabhi017
+              </a>
+              <span className="text-ink/30 dark:text-white/30">&middot;</span>
+              <a
                 href="https://github.com/abhi-v017"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -177,24 +214,47 @@ export default function ResumePage() {
               </a>
               <span className="text-ink/30 dark:text-white/30">&middot;</span>
               <a
-                href="https://linkedin.com/in/vermabhi017"
+                href="https://abhiverma.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-ink dark:text-white hover:text-terra dark:hover:text-coral"
               >
-                <Linkedin size={13} /> linkedin.com/in/vermabhi017
+                <Globe size={13} /> abhiverma.vercel.app
               </a>
             </div>
           </header>
 
-          {/* Engineering Summary */}
+          {/* Professional Summary */}
           <section className="mb-7">
             <h2 className="text-xs font-sans font-bold uppercase tracking-widest text-terra dark:text-coral mb-2">
-              Summary
+              Professional Summary
             </h2>
             <p className="text-sm sm:text-base text-ink/90 dark:text-neutral-200 leading-relaxed">
-              Full-Stack &amp; Systems Engineer experienced in designing and shipping production web applications, developer tools, and fault-tolerant distributed systems. Strong focus on clean architecture, system design, and pragmatic AI/RAG pipelines.
+              Computer Science graduate with hands-on experience building web applications, backend services, and developer tools using TypeScript, JavaScript, Node.js, Python, and React. Strong understanding of software development fundamentals, APIs, databases, and problem-solving.
             </p>
+          </section>
+
+          {/* Education */}
+          <section className="mb-7">
+            <h2 className="text-xs font-sans font-bold uppercase tracking-widest text-terra dark:text-coral mb-3">
+              Education
+            </h2>
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5">
+              <div className="flex items-start gap-2">
+                <GraduationCap size={16} className="text-terra dark:text-coral shrink-0 mt-1" />
+                <div>
+                  <h3 className="font-serif font-bold text-base sm:text-lg text-ink dark:text-white">
+                    Bachelor of Technology — Computer Science and Engineering
+                  </h3>
+                  <p className="text-xs sm:text-sm text-ink-soft dark:text-neutral-300">
+                    Dr. A.P.J. Abdul Kalam Technical University · CGPA: <strong className="text-ink dark:text-white">7.54 / 10</strong>
+                  </p>
+                </div>
+              </div>
+              <span className="text-xs font-mono text-terra dark:text-coral shrink-0">
+                Sep 2022 – Jul 2026
+              </span>
+            </div>
           </section>
 
           {/* Technical Skills */}
@@ -205,7 +265,7 @@ export default function ResumePage() {
             <div className="space-y-2 text-sm">
               {SKILL_GROUPS.map((group) => (
                 <div key={group.label} className="flex flex-col sm:flex-row sm:gap-2">
-                  <span className="font-semibold text-ink dark:text-white sm:w-40 shrink-0">
+                  <span className="font-semibold text-ink dark:text-white sm:w-44 shrink-0">
                     {group.label}:
                   </span>
                   <span className="text-ink-soft dark:text-neutral-300">
@@ -216,10 +276,10 @@ export default function ResumePage() {
             </div>
           </section>
 
-          {/* Featured Engineering Projects */}
+          {/* Projects */}
           <section className="mb-7">
             <h2 className="text-xs font-sans font-bold uppercase tracking-widest text-terra dark:text-coral mb-4">
-              Selected Engineering Projects
+              Projects
             </h2>
             <div className="space-y-5">
               {RESUME_PROJECTS.map((proj) => (
@@ -253,7 +313,7 @@ export default function ResumePage() {
                           rel="noopener noreferrer"
                           className="text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1"
                         >
-                          Live <ExternalLink size={11} />
+                          {proj.liveLabel || "Live"} <ExternalLink size={11} />
                         </a>
                       )}
                     </div>
@@ -275,10 +335,10 @@ export default function ResumePage() {
             </div>
           </section>
 
-          {/* Experience (After Projects) */}
+          {/* Professional Experience */}
           <section className="mb-7">
             <h2 className="text-xs font-sans font-bold uppercase tracking-widest text-terra dark:text-coral mb-4">
-              Experience
+              Professional Experience
             </h2>
             <div className="space-y-4">
               {EXPERIENCE.map((exp) => (

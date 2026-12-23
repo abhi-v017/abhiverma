@@ -35,7 +35,7 @@ const PROJECTS: ProjectData[] = [
            ▼                                                       ▼
  [Diagnostics & Alerts]                                  [Interactive React Flow UI]`,
     link: "https://github.com/abhi-v017/repolenz",
-    liveUrl: "https://marketplace.visualstudio.com/items?itemName=abekdev.repolenz",
+    liveUrl: "https://repolenz.onrender.com/",
     tape: "tape-blue",
     inProgress: false
   },
@@ -99,7 +99,7 @@ const PROJECTS: ProjectData[] = [
                                         ▼
                                  [Cloud Firestore]`,
     link: "https://github.com/abhi-v017/blynk",
-    liveUrl: "https://aesthetix-lime.vercel.app/dashboard",
+    liveUrl: "https://blynk-c835.onrender.com/",
     tape: "tape-yellow",
     inProgress: false,
     image: blyncImg,

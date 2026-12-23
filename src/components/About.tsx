@@ -44,7 +44,10 @@ export const About = () => {
           {/* Quick Scrapbook Tags */}
           <div className="flex flex-wrap gap-2.5 mt-6">
             <span className="text-xs font-mono px-3 py-1.5 rounded-xl bg-paper dark:bg-[#2A2622] border border-ink/10 dark:border-white/15 text-ink dark:text-neutral-200">
-              C Language Instructor (Unnao)
+              B.Tech CSE · AKTU (2022–2026) · 7.54 CGPA
+            </span>
+            <span className="text-xs font-mono px-3 py-1.5 rounded-xl bg-paper dark:bg-[#2A2622] border border-ink/10 dark:border-white/15 text-ink dark:text-neutral-200">
+              C Programming Instructor (Sep–Nov 2026)
             </span>
             <span className="text-xs font-mono px-3 py-1.5 rounded-xl bg-paper dark:bg-[#2A2622] border border-ink/10 dark:border-white/15 text-ink dark:text-neutral-200">
               Anthropic AI Fluency Certified
