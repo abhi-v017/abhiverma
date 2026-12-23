@@ -212,109 +212,48 @@ export const Works = () => {
   const [selectedProject, setSelectedProject] = useState<ProjectData | null>(null);
 
   return (
-    <section id="works" className="py-24 px-6 md:px-16 max-w-6xl mx-auto">
-      <div className="text-center mb-16">
-        <span className="text-accent uppercase tracking-widest text-sm font-bold mb-2 block">
-          selected works
-        </span>
-        <h2 className="text-4xl md:text-5xl font-serif font-bold dark:text-white">Projects I'm building</h2>
-        <p className="text-ink-soft dark:text-neutral-200 mt-4 max-w-xl mx-auto text-lg">
-          A mix of production developer tools, distributed systems, and real-time audio applications.
-        </p>
-        <span className="font-hand text-xl text-terra dark:text-coral inline-block mt-3 -rotate-1">
-          click any project to open its dossier & preview ✨
-        </span>
-      </div>
-      
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pt-4">
-        {PROJECTS.map((project) => (
-          <div 
-            key={project.id} 
-            onClick={() => setSelectedProject(project)}
-            className={`fcard ${project.tape} flex flex-col group mt-2 relative cursor-pointer hover:-translate-y-1.5 transition-all duration-300 hover:shadow-lg dark:text-white`}
-          >
-            {/* Top Row: Icon & Status Badge */}
-            <div className="text-4xl mb-4 flex justify-between items-start">
-              <span>{project.icon}</span>
-              {project.inProgress ? (
-                <span className="text-sm font-hand bg-paper dark:bg-[#1C1A18] px-3 py-1 rounded-full border border-ink/10 dark:border-white/10 shadow-sm text-terra dark:text-coral rotate-2">
-                  🚧 In Making
-                </span>
-              ) : (
-                <span className="text-xs font-hand bg-[#A9B89E]/20 text-[#546b43] dark:text-[#b4d69b] px-2.5 py-0.5 rounded-full border border-[#A9B89E]/30 -rotate-1">
-                  ✓ Shipped
-                </span>
-              )}
-            </div>
-            
-            {/* Project Title */}
-            <h3 className="font-serif font-bold text-2xl mb-1 group-hover:text-accent transition-colors flex items-center justify-between text-ink dark:text-white">
-              <span>{project.title}</span>
-              <span className="opacity-0 group-hover:opacity-100 transition-opacity text-terra dark:text-coral text-lg font-hand">
-                dossier ↗
-              </span>
-            </h3>
+    <section id="works" className="w-full">
+      <div className="rounded-3xl border border-dashed border-ink/20 dark:border-white/20 bg-paper/35 dark:bg-[#201D1A]/45 p-5 sm:p-10 md:p-12 shadow-sm">
+        <div className="text-center mb-8 sm:mb-12">
+          <span className="text-accent uppercase tracking-widest text-sm font-bold mb-2 block">
+            selected works
+          </span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold dark:text-white">
+            Projects I'm building
+          </h2>
+          <p className="text-ink-soft dark:text-neutral-200 mt-4 max-w-xl mx-auto text-base sm:text-lg">
+            Simple clickable project cards — pick any project below to open its full details card.
+          </p>
+          <span className="font-hand text-xl text-terra dark:text-coral inline-block mt-2 -rotate-1">
+            click any card to open project details ✨
+          </span>
+        </div>
 
-            {/* Tagline / Subtitle */}
-            <span className="text-xs text-ink-soft dark:text-neutral-300 font-sans mb-3 block">
-              {project.tagline}
-            </span>
-            
-            {/* Short Description */}
-            <p className="text-ink-soft dark:text-neutral-200 mb-6 flex-grow text-sm leading-relaxed">
-              {project.desc}
-            </p>
-            
-            {/* Tech Badge */}
-            <div className="mb-6">
-              <span className="text-xs font-medium text-ink/70 dark:text-white bg-ink/5 dark:bg-white/10 py-1.5 px-3 rounded-md">
-                {project.tech}
-              </span>
-            </div>
-            
-            {/* Bottom Row: Direct Link / Status & Inspect Dossier trigger */}
-            <div className="flex items-center justify-between pt-3 border-t border-dashed border-ink/10 dark:border-white/15 text-sm gap-2 flex-wrap">
-              <div className="font-hand text-lg flex items-center gap-3">
-                {project.link ? (
-                  <a 
-                    href={project.link} 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    onClick={(e) => e.stopPropagation()}
-                    className="text-terra dark:text-coral hover:text-coral dark:hover:text-terra inline-flex items-center gap-1 group/link"
-                  >
-                    <span>View Code</span>
-                    <span className="transition-transform group-hover/link:translate-x-0.5">&rarr;</span>
-                  </a>
-                ) : (
-                  <span className="text-ink-soft/60 dark:text-neutral-400 cursor-default">
-                    Code coming soon
-                  </span>
-                )}
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="text-emerald-600 dark:text-emerald-400 hover:underline inline-flex items-center gap-0.5 text-base font-hand"
-                  >
-                    <span>Live ↗</span>
-                  </a>
-                )}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 pt-2">
+          {PROJECTS.map((project) => (
+            <div
+              key={project.id}
+              onClick={() => setSelectedProject(project)}
+              className={`fcard ${project.tape} !p-6 flex flex-col justify-between group mt-2 relative cursor-pointer hover:-translate-y-1.5 transition-all duration-300 hover:shadow-lg dark:text-white`}
+            >
+              <div>
+                <h3 className="font-serif font-bold text-xl sm:text-2xl mb-2 group-hover:text-accent transition-colors flex items-center justify-between text-ink dark:text-white">
+                  <span>{project.title}</span>
+                  <ArrowUpRight
+                    size={16}
+                    className="opacity-0 group-hover:opacity-100 transition-opacity text-terra dark:text-coral shrink-0"
+                  />
+                </h3>
+
+                <p className="text-ink-soft dark:text-neutral-200 text-sm leading-relaxed">
+                  {project.desc}
+                </p>
               </div>
-
-              {/* Explicit Click Affordance */}
-              <span className="font-hand text-base text-terra dark:text-coral underline underline-offset-4 decoration-dashed opacity-80 group-hover:opacity-100 flex items-center gap-0.5">
-                <span>preview</span>
-                <ArrowUpRight size={14} />
-              </span>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
       
-      <div className="text-center mt-16">
+      <div className="text-center mt-12">
         <a 
           href="https://github.com/abhi-v017" 
           target="_blank" 
@@ -323,6 +262,7 @@ export const Works = () => {
         >
           See all on GitHub
         </a>
+      </div>
       </div>
 
       {/* Taped Project Dossier Gallery Modal */}

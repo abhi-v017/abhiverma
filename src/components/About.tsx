@@ -1,42 +1,74 @@
 "use client";
 
-import Image from "next/image";
-import aboutImg from "@/assets/about.png";
+import Link from "next/link";
 
 export const About = () => {
   return (
-    <section id="about" className="py-24 px-8 md:px-16">
-      <div className="max-w-5xl mx-auto flex flex-col-reverse md:flex-row items-center gap-16">
-          
-          <div className="w-full md:w-1/2 flex justify-center">
-            <div className="polaroid -rotate-3 w-full max-w-[380px]">
-              <div className="relative w-full aspect-[4/5]">
-                <Image 
-                  src={aboutImg} 
-                  alt="Abhishek Verma" 
-                  fill 
-                  className="object-cover"
-                />
-              </div>
-              <div className="text-center font-hand text-2xl mt-4 text-ink">hi again 👋</div>
+    <section id="about" className="w-full">
+      <div className="relative rounded-3xl border border-dashed border-ink/20 dark:border-white/20 bg-[#FAF7F2]/80 dark:bg-[#201D1A]/75 p-5 sm:p-10 md:p-12 shadow-sm">
+        {/* Top Washi Tape */}
+        <div
+          className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-28 h-6 -rotate-2 shadow-xs pointer-events-none"
+          style={{
+            background:
+              "repeating-linear-gradient(45deg, rgba(169,184,158,.65) 0 6px, rgba(169,184,158,.35) 6px 12px)",
+          }}
+        />
+
+        <div className="w-full">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+            <div>
+              <span className="font-hand text-2xl text-terra dark:text-coral -rotate-1 inline-block mb-1">
+                about me ✍️
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-serif font-bold text-ink dark:text-white">
+                A developer who loves solving problems
+              </h2>
             </div>
+
+            <span className="inline-flex items-center gap-1.5 self-start sm:self-center shrink-0 whitespace-nowrap font-hand text-lg px-4 py-1.5 rounded-full bg-paper dark:bg-[#2A2622] border border-ink/15 dark:border-white/15 text-terra dark:text-coral shadow-xs">
+              <span>📍</span>
+              <span>Kanpur, UP · India</span>
+            </span>
           </div>
-          
-          <div className="w-full md:w-1/2">
-            <span className="text-accent uppercase tracking-widest text-sm font-bold mb-2 block">about me</span>
-            <h2 className="text-4xl font-serif font-bold mb-6">A developer who loves solving problems</h2>
-            <div className="text-ink-soft space-y-4 leading-relaxed text-lg">
-              <p>
-                I'm a full-stack developer with a deep passion for building things from scratch. I don't just write code; I architect systems that can scale.
-              </p>
-              <p>
-                With a strong foundation in Data Structures, Algorithms, and System Design, I've independently designed, built, and deployed production-grade applications. Whether it's integrating real-time WebSockets, designing REST APIs, or exploring the latest AI tools, I'm always looking for the most efficient way to solve real-world problems.
-              </p>
-            </div>
-            <a href="https://linkedin.com/in/vermabhi017" target="_blank" rel="noopener noreferrer" className="btn ghost mt-8">Connect on LinkedIn</a>
+
+          <div className="text-ink-soft dark:text-neutral-300 space-y-4 leading-relaxed text-base sm:text-lg max-w-4xl">
+            <p>
+              I'm a full-stack and systems engineer with a deep passion for building things from scratch. I don't just write code; I architect systems that can scale—from AST-driven VS Code extensions and distributed caching meshes to real-time audio engines.
+            </p>
+            <p>
+              With experience teaching C programming as a college instructor in Unnao and certifications in AI Fluency from Anthropic (Claude Academy) and IBM, I care deeply about strong fundamentals, clean architecture, and pragmatic AI integration.
+            </p>
           </div>
-          
+
+          {/* Quick Scrapbook Tags */}
+          <div className="flex flex-wrap gap-2.5 mt-6">
+            <span className="text-xs font-mono px-3 py-1.5 rounded-xl bg-paper dark:bg-[#2A2622] border border-ink/10 dark:border-white/15 text-ink dark:text-neutral-200">
+              C Language Instructor (Unnao)
+            </span>
+            <span className="text-xs font-mono px-3 py-1.5 rounded-xl bg-paper dark:bg-[#2A2622] border border-ink/10 dark:border-white/15 text-ink dark:text-neutral-200">
+              Anthropic AI Fluency Certified
+            </span>
+            <span className="text-xs font-mono px-3 py-1.5 rounded-xl bg-paper dark:bg-[#2A2622] border border-ink/10 dark:border-white/15 text-ink dark:text-neutral-200">
+              IBM AI Fundamentals
+            </span>
+          </div>
+
+          <div className="flex flex-col sm:flex-row flex-wrap gap-3 mt-8">
+            <Link href="/resume" className="btn w-full sm:w-auto text-center">
+              View Resume
+            </Link>
+            <a
+              href="https://linkedin.com/in/vermabhi017"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn ghost w-full sm:w-auto text-center"
+            >
+              Connect on LinkedIn
+            </a>
+          </div>
         </div>
-      </section>
+      </div>
+    </section>
   );
 };

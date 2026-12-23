@@ -371,26 +371,41 @@ const ALL_SKILLS: TechSkill[] = [
   }
 ];
 
-// Track 1 Items (Moving Left)
-const TRACK_ONE_IDS = ["react", "tailwind", "python", "cloudinary", "nextjs", "aws", "javascript", "sql"];
-// Track 2 Items (Moving Right)
-const TRACK_TWO_IDS = ["ai-rag", "node", "c-basics", "mongodb", "react-native", "firebase", "github", "express", "git"];
+// Single Scroller Order (all skills)
+const SINGLE_TRACK_IDS = [
+  "ai-rag",
+  "react",
+  "nextjs",
+  "python",
+  "tailwind",
+  "node",
+  "javascript",
+  "react-native",
+  "mongodb",
+  "firebase",
+  "aws",
+  "cloudinary",
+  "express",
+  "sql",
+  "c-basics",
+  "git",
+  "github",
+];
 
 export const TechStack = () => {
   const [selectedSkill, setSelectedSkill] = useState<TechSkill | null>(ALL_SKILLS[0]); // default to AI & RAG
 
-  const trackOneSkills = TRACK_ONE_IDS.map(id => ALL_SKILLS.find(s => s.id === id)!).filter(Boolean);
-  const trackTwoSkills = TRACK_TWO_IDS.map(id => ALL_SKILLS.find(s => s.id === id)!).filter(Boolean);
+  const scrollerSkills = SINGLE_TRACK_IDS.map((id) => ALL_SKILLS.find((s) => s.id === id)!).filter(Boolean);
 
   return (
-    <section id="tech-stack" className="py-20 px-4 sm:px-8 md:px-16 max-w-6xl mx-auto overflow-hidden">
+    <section id="tech-stack" className="w-full rounded-3xl border border-dashed border-ink/20 dark:border-white/20 bg-paper/35 dark:bg-[#201D1A]/45 p-5 sm:p-10 md:p-12 shadow-sm overflow-hidden">
       {/* Section Header */}
-      <div className="text-center mb-10">
+      <div className="text-center mb-8 sm:mb-10">
         <span className="font-hand text-2xl text-terra dark:text-coral -rotate-2 inline-block mb-1">
           dynamic tape deck 📼
         </span>
-        <h2 className="text-4xl md:text-5xl font-serif font-bold text-ink dark:text-white">
-          Technical Arsenal & Tooling
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-ink dark:text-white">
+          Technical Arsenal &amp; Tooling
         </h2>
         <p className="text-ink-soft dark:text-neutral-200 mt-3 max-w-xl mx-auto text-base sm:text-lg">
           A kinetic collection of 17 languages, runtimes, and cloud primitives I build with every day.
@@ -418,33 +433,17 @@ export const TechStack = () => {
           }}
         />
 
-        <div className="space-y-3.5">
-          {/* Track 1: Scrolling Left */}
-          <div className="relative overflow-hidden py-2 rounded-2xl bg-[#E8DCC8]/70 dark:bg-[#201D1A]/80 border border-ink/15 dark:border-white/10 shadow-inner">
-            <div className="animate-marquee gap-4 sm:gap-6 items-center select-none py-1.5 px-2">
-              {trackOneSkills.concat(trackOneSkills).map((skill, index) => (
-                <BadgeCard 
-                  key={`t1-${skill.id}-${index}`} 
-                  skill={skill} 
-                  isSelected={selectedSkill?.id === skill.id}
-                  onSelect={() => setSelectedSkill(skill)}
-                />
-              ))}
-            </div>
-          </div>
-
-          {/* Track 2: Scrolling Right (Reverse) */}
-          <div className="relative overflow-hidden py-2 rounded-2xl bg-[#E8DCC8]/70 dark:bg-[#201D1A]/80 border border-ink/15 dark:border-white/10 shadow-inner">
-            <div className="animate-marquee-reverse gap-4 sm:gap-6 items-center select-none py-1.5 px-2">
-              {trackTwoSkills.concat(trackTwoSkills).map((skill, index) => (
-                <BadgeCard 
-                  key={`t2-${skill.id}-${index}`} 
-                  skill={skill} 
-                  isSelected={selectedSkill?.id === skill.id}
-                  onSelect={() => setSelectedSkill(skill)}
-                />
-              ))}
-            </div>
+        {/* Single Kinetic Marquee Scroller */}
+        <div className="relative overflow-hidden py-2.5 rounded-2xl bg-[#E8DCC8]/70 dark:bg-[#201D1A]/80 border border-ink/15 dark:border-white/10 shadow-inner">
+          <div className="animate-marquee gap-4 sm:gap-6 items-center select-none py-1.5 px-2">
+            {scrollerSkills.concat(scrollerSkills).map((skill, index) => (
+              <BadgeCard
+                key={`t1-${skill.id}-${index}`}
+                skill={skill}
+                isSelected={selectedSkill?.id === skill.id}
+                onSelect={() => setSelectedSkill(skill)}
+              />
+            ))}
           </div>
         </div>
       </div>
@@ -474,7 +473,7 @@ export const TechStack = () => {
             />
 
             {/* Corner Stamp */}
-            <div className="absolute top-4 right-4 flex items-center gap-2">
+            <div className="hidden sm:flex absolute top-4 right-4 items-center gap-2">
               <span className="font-hand text-xs text-terra dark:text-coral border border-terra/30 px-3 py-1 rounded-full bg-paper dark:bg-[#2A2622] rotate-1">
                 active dossier 📌
               </span>

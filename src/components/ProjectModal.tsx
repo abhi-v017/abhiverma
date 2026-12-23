@@ -92,7 +92,7 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.94, y: 20 }}
           transition={{ type: "spring", damping: 26, stiffness: 320 }}
-          className="relative z-10 w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#EBDFC9] dark:bg-[#25221F] border border-ink/15 dark:border-white/15 shadow-2xl p-5 sm:p-8 md:p-10 text-ink dark:text-white"
+          className="relative z-10 w-full max-w-4xl max-h-[90dvh] overflow-y-auto rounded-3xl bg-[#EBDFC9] dark:bg-[#25221F] border border-ink/15 dark:border-white/15 shadow-2xl p-4 sm:p-8 md:p-10 text-ink dark:text-white"
           style={{
             backgroundImage:
               'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noiseFilter\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.8\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noiseFilter)\' opacity=\'0.16\'/%3E%3C/svg%3E")',
@@ -183,10 +183,10 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
             </button>
           </div>
 
-          {/* Main Content Grid: Visual Showcase & Dossier Details */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Visual Showcase (7 cols on desktop) */}
-            <div className="lg:col-span-7 flex flex-col gap-4">
+          {/* Main Content Stack (Matches Project Details Card: Thumbnail -> Description -> Tech Stack & Links) */}
+          <div className="flex flex-col gap-6">
+            {/* 1. Thumbnail / Visual Showcase */}
+            <div className="w-full">
               {activeTab === "preview" ? (
                 <div className="relative">
                   {/* Polaroid Frame Container */}
@@ -203,7 +203,7 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
                     {/* Screenshot Viewer (if multiple screenshots exist) */}
                     {project.screenshots && project.screenshots.length > 0 ? (
                       <div>
-                        <div className="relative w-full aspect-video sm:aspect-[16/10] overflow-hidden rounded-lg bg-[#0F0E0D] border border-ink/10 flex items-center justify-center">
+                        <div className="relative w-full aspect-video sm:aspect-[16/9] overflow-hidden rounded-lg bg-[#0F0E0D] border border-ink/10 flex items-center justify-center">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={currentScreenshot?.url}
@@ -237,7 +237,7 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
                       </div>
                     ) : project.image ? (
                       /* Local Static Image Asset (e.g. Blynk) */
-                      <div className="relative w-full aspect-video sm:aspect-[16/10] overflow-hidden rounded-lg bg-[#0F0E0D] border border-ink/5">
+                      <div className="relative w-full aspect-video sm:aspect-[16/9] overflow-hidden rounded-lg bg-[#0F0E0D] border border-ink/5">
                         <Image
                           src={project.image}
                           alt={project.title}
@@ -252,7 +252,7 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
 
                     {/* Polaroid Bottom Caption */}
                     <div className="mt-3 flex items-center justify-between text-xs sm:text-sm font-hand text-ink-soft dark:text-neutral-300 pt-1 border-t border-dashed border-ink/10 dark:border-white/15">
-                      <span>{currentScreenshot?.label || project.title} · live artifact</span>
+                      <span>{currentScreenshot?.label || project.title} · thumbnail preview</span>
                       <span className="text-terra dark:text-coral">scrapbook preview ✍️</span>
                     </div>
                   </div>
@@ -269,7 +269,7 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
                   />
                   <div className="flex items-center gap-2 mb-4 text-terra dark:text-coral font-bold font-sans">
                     <Terminal size={16} />
-                    <span>System Data Flow & Topology</span>
+                    <span>System Data Flow &amp; Topology</span>
                   </div>
 
                   <div className="p-4 rounded-xl bg-paper/60 dark:bg-[#121110] border border-ink/10 dark:border-white/10 leading-relaxed text-ink/90 dark:text-white overflow-x-auto">
@@ -280,24 +280,40 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
 [React Components]             [Data Layer / Cache]`}
                     </pre>
                   </div>
-
-                  <div className="mt-4 space-y-2 font-sans text-sm text-ink-soft dark:text-neutral-200">
-                    <p className="flex items-start gap-2">
-                      <span className="text-terra font-bold">→</span>
-                      <span><strong>State Integrity:</strong> Strict boundary isolation with deterministic execution pipelines.</span>
-                    </p>
-                    <p className="flex items-start gap-2">
-                      <span className="text-terra font-bold">→</span>
-                      <span><strong>Reliability:</strong> Fail-safe fallbacks preventing single points of failure across microservices.</span>
-                    </p>
-                  </div>
                 </div>
               )}
+            </div>
 
-              {/* Tech Stack Pills */}
-              <div className="mt-2">
-                <span className="text-xs uppercase tracking-wider font-bold text-accent dark:text-coral block mb-2">
-                  Built with & Stack
+            {/* 2. Description & Core Highlights Card */}
+            <div className="p-5 sm:p-6 rounded-2xl bg-[#FAF7F2]/90 dark:bg-[#1E1C1A] border border-dashed border-ink/15 dark:border-white/15">
+              <span className="text-xs uppercase tracking-wider font-bold text-accent dark:text-coral block mb-2">
+                Description &amp; Engineering Notes
+              </span>
+              <p className="text-ink/90 dark:text-white leading-relaxed font-sans text-sm sm:text-base mb-5">
+                {project.longDesc || project.desc}
+              </p>
+
+              <span className="text-xs uppercase tracking-wider font-bold text-accent dark:text-coral block mb-2.5">
+                Core Highlights
+              </span>
+              <ul className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-sm text-ink-soft dark:text-neutral-200">
+                {project.features.map((feature, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5 leading-snug">
+                    <CheckCircle2
+                      size={16}
+                      className="text-terra dark:text-coral shrink-0 mt-0.5"
+                    />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* 3. Tech Stack, GitHub & Live Link Block */}
+            <div className="p-5 sm:p-6 rounded-2xl bg-[#FAF7F2]/90 dark:bg-[#1E1C1A] border border-dashed border-ink/15 dark:border-white/15 space-y-5">
+              <div>
+                <span className="text-xs uppercase tracking-wider font-bold text-accent dark:text-coral block mb-2.5">
+                  Tech Stack &amp; Tags
                 </span>
                 <div className="flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
@@ -308,55 +324,26 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
                       #{tag}
                     </span>
                   ))}
-                  <span className="text-xs font-medium px-3 py-1 rounded-full bg-terra/15 text-terra border border-terra/30">
+                  <span className="text-xs font-medium px-3 py-1 rounded-full bg-terra/15 text-terra dark:text-coral border border-terra/30">
                     {project.tech}
                   </span>
                 </div>
               </div>
-            </div>
 
-            {/* Dossier Details & Actions (5 cols on desktop) */}
-            <div className="lg:col-span-5 flex flex-col justify-between h-full space-y-6">
-              <div>
-                <span className="text-xs uppercase tracking-wider font-bold text-accent dark:text-coral block mb-2">
-                  Overview & Engineering Notes
-                </span>
-                <p className="text-ink/90 dark:text-white leading-relaxed font-sans text-sm sm:text-base mb-6">
-                  {project.longDesc || project.desc}
-                </p>
-
-                {/* Key Features Bullet List */}
-                <span className="text-xs uppercase tracking-wider font-bold text-accent dark:text-coral block mb-2.5">
-                  Core Highlights
-                </span>
-                <ul className="space-y-2.5 text-sm text-ink-soft dark:text-neutral-200">
-                  {project.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5 leading-snug">
-                      <CheckCircle2
-                        size={16}
-                        className="text-terra dark:text-coral shrink-0 mt-0.5"
-                      />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="pt-4 border-t border-dashed border-ink/15 dark:border-white/15 space-y-3">
+              <div className="pt-4 border-t border-dashed border-ink/15 dark:border-white/15 flex flex-col sm:flex-row gap-3">
                 {project.link ? (
                   <a
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn w-full text-center flex items-center justify-center gap-2 group shadow-md"
+                    className="btn flex-1 text-center flex items-center justify-center gap-2 group shadow-md"
                   >
                     <Github size={18} />
                     <span>Explore on GitHub</span>
                     <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
                   </a>
                 ) : (
-                  <div className="w-full text-center py-2.5 px-4 rounded-full bg-paper/60 dark:bg-[#1E1B18] border border-dashed border-terra/40 text-terra font-hand text-lg">
+                  <div className="flex-1 text-center py-2.5 px-4 rounded-full bg-paper/60 dark:bg-[#1E1B18] border border-dashed border-terra/40 text-terra font-hand text-lg">
                     ⚡ Codebase being polished · Coming soon!
                   </div>
                 )}
@@ -366,10 +353,10 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn ghost w-full text-center flex items-center justify-center gap-2"
+                    className="btn ghost flex-1 text-center flex items-center justify-center gap-2"
                   >
                     <ExternalLink size={16} />
-                    <span>Open Live Demo</span>
+                    <span>Open Live Link</span>
                   </a>
                 )}
               </div>

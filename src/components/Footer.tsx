@@ -48,31 +48,13 @@ const EmailIcon = () => (
   </svg>
 );
 
-const SOCIAL_HANDLES: SocialHandle[] = [
-  {
-    name: "Instagram",
-    handle: "@me.abek",
-    url: "https://www.instagram.com/me.abek/",
-    icon: InstagramIcon,
-    color: "#E4405F",
-    tilt: "rotate-[-1.5deg]"
-  },
-  {
-    name: "Email",
-    handle: "vermabhi.017@gmail.com",
-    url: "mailto:vermabhi.017@gmail.com",
-    icon: EmailIcon,
-    color: "#C96F4C",
-    tilt: "rotate-[1deg]"
-  },
-  {
-    name: "WhatsApp",
-    handle: "+91 8923675163",
-    url: "https://wa.me/8923675163",
-    icon: WhatsAppIcon,
-    color: "#25D366",
-    tilt: "rotate-[-2deg]"
-  },
+const ThreadsIcon = () => (
+  <svg className="w-4 h-4 sm:w-4.5 sm:h-4.5" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.563c-1.108-4.03-3.797-6.002-8.3-6.03-2.899.02-5.134.962-6.644 2.801-1.396 1.7-2.115 4.09-2.14 7.101.025 3.01.744 5.4 2.14 7.1 1.51 1.84 3.745 2.78 6.644 2.8 2.587-.018 4.416-.676 5.752-2.071 1.551-1.62 1.514-3.658 1.008-4.847-.38-.893-1.084-1.608-2.012-2.054-.216 1.66-.785 2.976-1.694 3.913-1.076 1.11-2.548 1.682-4.376 1.701-1.434.015-2.707-.428-3.679-1.281-1.045-.918-1.613-2.185-1.6-3.568.027-2.744 2.216-4.784 5.344-4.963 1.216-.07 2.385.058 3.45.367-.132-1.153-.516-2.01-1.147-2.553-.758-.652-1.883-.974-3.344-.959l-.052.001c-1.21.018-2.203.428-2.874 1.186l-1.576-1.39c1.055-1.198 2.575-1.86 4.42-1.897h.074c2.043-.02 3.67.508 4.838 1.572 1.124 1.023 1.76 2.502 1.894 4.398.587.274 1.132.607 1.623 1.001 1.24 1 2.132 2.318 2.579 3.812.669 2.238.49 5.012-1.576 7.167-1.74 1.815-4.104 2.752-7.231 2.773Zm-1.17-6.751c1.192-.012 2.138-.38 2.811-1.095.676-.718 1.064-1.77 1.157-3.133-.912-.277-1.918-.39-2.968-.331-1.99.114-3.35 1.227-3.366 2.888-.008.774.294 1.49.85 1.981.57.501 1.351.701 2.516.69Z" />
+  </svg>
+);
+
+export const SOCIAL_HANDLES: SocialHandle[] = [
   {
     name: "LinkedIn",
     handle: "in/vermabhi017",
@@ -82,12 +64,12 @@ const SOCIAL_HANDLES: SocialHandle[] = [
     tilt: "rotate-[1.5deg]"
   },
   {
-    name: "GitHub",
-    handle: "@abhi-v017",
-    url: "https://github.com/abhi-v017",
-    icon: GitHubIcon,
-    color: "#8B5CF6",
-    tilt: "rotate-[-1deg]"
+    name: "Instagram",
+    handle: "@me.abek",
+    url: "https://www.instagram.com/me.abek/",
+    icon: InstagramIcon,
+    color: "#E4405F",
+    tilt: "rotate-[-1.5deg]"
   },
   {
     name: "X",
@@ -95,7 +77,39 @@ const SOCIAL_HANDLES: SocialHandle[] = [
     url: "https://x.com/me_abek",
     icon: XIcon,
     color: "#E2E8F0",
+    tilt: "rotate-[1deg]"
+  },
+  {
+    name: "Threads",
+    handle: "@me.abek",
+    url: "https://www.threads.net/@me.abek",
+    icon: ThreadsIcon,
+    color: "#A8A096",
     tilt: "rotate-[-1.5deg]"
+  },
+  {
+    name: "GitHub",
+    handle: "@abhi-v017",
+    url: "https://github.com/abhi-v017",
+    icon: GitHubIcon,
+    color: "#8B5CF6",
+    tilt: "rotate-[1deg]"
+  },
+  {
+    name: "Gmail",
+    handle: "vermabhi.017@gmail.com",
+    url: "mailto:vermabhi.017@gmail.com",
+    icon: EmailIcon,
+    color: "#C96F4C",
+    tilt: "rotate-[-1deg]"
+  },
+  {
+    name: "WhatsApp",
+    handle: "+91 8923675163",
+    url: "https://wa.me/8923675163",
+    icon: WhatsAppIcon,
+    color: "#25D366",
+    tilt: "rotate-[1.5deg]"
   }
 ];
 
